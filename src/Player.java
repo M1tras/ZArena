@@ -1,5 +1,6 @@
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 
 public class Player {
 
@@ -8,6 +9,8 @@ public class Player {
 
     private int size = 32;
     private int speed = 4;
+
+    private double angle = 0;
 
     public void update(KeyHandler keyHandler) {
 
@@ -28,9 +31,32 @@ public class Player {
         }
     }
 
+    public void aim(MouseHandler mouseHandler) {
+
+        double centerX = x + size / 2.0;
+        double centerY = y + size / 2.0;
+
+        double dx = mouseHandler.mouseX - centerX;
+        double dy = mouseHandler.mouseY - centerY;
+
+        angle = Math.atan2(dy, dx);
+    }
+
     public void draw(Graphics g) {
 
-        g.setColor(Color.WHITE);
-        g.fillRect(x, y, size, size);
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.translate(x + size / 2.0, y + size / 2.0);
+        g2.rotate(angle);
+
+        // Player body
+        g2.setColor(Color.WHITE);
+        g2.fillRect(-size / 2, -size / 2, size, size);
+
+        // Direction indicator / weapon
+        g2.setColor(Color.GRAY);
+        g2.fillRect(size / 2, -4, 24, 8);
+
+        g2.dispose();
     }
 }

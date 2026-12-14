@@ -6,6 +6,7 @@ import java.awt.Graphics;
 
 public class GamePanel extends JPanel {
 
+    private final MouseHandler mouseHandler = new MouseHandler();
     private final KeyHandler keyHandler = new KeyHandler();
     private final Player player = new Player();
 
@@ -15,6 +16,8 @@ public class GamePanel extends JPanel {
 
         setBackground(Color.BLACK);
         setDoubleBuffered(true);
+
+        addMouseMotionListener(mouseHandler);
 
         addKeyListener(keyHandler);
         setFocusable(true);
@@ -32,6 +35,7 @@ public class GamePanel extends JPanel {
     public void update() {
 
         player.update(keyHandler);
+        player.aim(mouseHandler);
     }
 
     @Override
