@@ -1,0 +1,35 @@
+### IntelliJ project settings ###
+.idea/
+*.iml
+
+### Java ###
+*.class
+*.log
+
+# JVM crash reports
+hs_err_pid*
+replay_pid*
+
+### Build systems ###
+target/
+build/
+.gradle/
+
+### Linux ###
+.directory
+*~
+*.swp
+
+### Windows ###
+Thumbs.db
+Desktop.ini
+
+### Game data ###
+saves/
+screenshots/
+config/local/
+
+### Environment variables ###
+.env
+.env.*
+!.env.example
