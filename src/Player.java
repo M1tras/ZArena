@@ -42,6 +42,22 @@ public class Player {
         angle = Math.atan2(dy, dx);
     }
 
+    public Bullet shoot() {
+
+        double centerX = x + size / 2.0;
+        double centerY = y + size / 2.0;
+
+        double barrelLength = size / 2.0 + 24;
+
+        double bulletX = centerX +
+            Math.cos(angle) * barrelLength;
+
+        double bulletY = centerY +
+            Math.sin(angle) * barrelLength;
+
+        return new Bullet(bulletX, bulletY, angle);
+    }
+
     public void draw(Graphics g) {
 
         Graphics2D g2 = (Graphics2D) g.create();

@@ -1,14 +1,24 @@
+
 import javax.swing.JPanel;
 import javax.swing.Timer;
+
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GamePanel extends JPanel {
 
-    private final MouseHandler mouseHandler = new MouseHandler();
     private final KeyHandler keyHandler = new KeyHandler();
+    private final MouseHandler mouseHandler = new MouseHandler();
     private final Player player = new Player();
+
+    private final List<Bullet> bullets = new ArrayList<>();
+
+    private long lastShotTime = 0;
+    private long fireDelay = 200;
 
     public GamePanel() {
 
@@ -16,11 +26,12 @@ public class GamePanel extends JPanel {
 
         setBackground(Color.BLACK);
         setDoubleBuffered(true);
-
-        addMouseMotionListener(mouseHandler);
+        setFocusable(true);
 
         addKeyListener(keyHandler);
-        setFocusable(true);
+
+        addMouseMotionListener(mouseHandler);
+        addMouseListener(mouseHandler);
 
         Timer timer = new Timer(16, e -> {
 
@@ -34,8 +45,33 @@ public class GamePanel extends JPanel {
 
     public void update() {
 
+        // Player movement
         player.update(keyHandler);
+
+        // Player rotation
         player.aim(mouseHandler);
+
+        // Shooting
+        long currentTime = System.currentTimeMillis();
+
+        if (mouseHandler.shooting &&
+            currentTime - lastShotTime >= fireDelay) {
+
+            bullets.add(player.shoot());
+
+            lastShotTime = currentTime;
+        }
+
+        // Move every bullet
+        for (Bullet bullet : bullets) {
+
+            bullet.update();
+        }
+
+        // Remove bullets outside the window
+        bullets.removeIf(bullet ->
+            bullet.isOutside(getWidth(), getHeight())
+        );
     }
 
     @Override
@@ -44,5 +80,10 @@ public class GamePanel extends JPanel {
         super.paintComponent(g);
 
         player.draw(g);
+
+        for (Bullet bullet : bullets) {
+
+            bullet.draw(g);
+        }
     }
 }
