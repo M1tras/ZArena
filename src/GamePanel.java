@@ -14,6 +14,7 @@ public class GamePanel extends JPanel {
     private final KeyHandler keyHandler = new KeyHandler();
     private final MouseHandler mouseHandler = new MouseHandler();
     private final Player player = new Player();
+    private final Zombie zombie  = new Zombie(500, 300);
 
     private final List<Bullet> bullets = new ArrayList<>();
 
@@ -51,6 +52,9 @@ public class GamePanel extends JPanel {
         // Player rotation
         player.aim(mouseHandler);
 
+        // Zombie movement
+        zombie.update(player);
+
         // Shooting
         long currentTime = System.currentTimeMillis();
 
@@ -78,6 +82,8 @@ public class GamePanel extends JPanel {
     protected void paintComponent(Graphics g) {
 
         super.paintComponent(g);
+
+        zombie.draw(g);
 
         player.draw(g);
 

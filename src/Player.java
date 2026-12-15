@@ -9,8 +9,21 @@ public class Player {
 
     private int size = 32;
     private int speed = 4;
+    private int health = 100;
 
     private double angle = 0;
+
+    public double getX() {
+        return x;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public int getSize() {
+        return size;
+    }
 
     public void update(KeyHandler keyHandler) {
 
